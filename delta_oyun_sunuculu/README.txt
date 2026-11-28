@@ -1,34 +1,38 @@
-# Delta Oyun — Yönetici girişli sunuculu sürüm
+# Delta Oyun — Supabase depolamalı sürüm
 
-## İlk kurulum
-1. Node.js 18 veya üzerini kur.
-2. ZIP'i çıkar ve bu klasörde terminal aç.
-3. `npm install` çalıştır.
-4. Yönetici bilgilerini ortam değişkeni olarak ayarla:
-   - Windows PowerShell:
-     `$env:ADMIN_USERNAME="deltaadmin"`
-     `$env:ADMIN_PASSWORD="Buraya-uzun-ve-tahmin-edilemez-bir-sifre-yaz"`
-   - macOS/Linux:
-     `export ADMIN_USERNAME="deltaadmin"`
-     `export ADMIN_PASSWORD="Buraya-uzun-ve-tahmin-edilemez-bir-sifre-yaz"`
-5. `npm start` çalıştır.
-6. `http://localhost:3000` adresini açıp Yönetim bölümüne gir.
+Bu sürüm, oyun listesini Supabase veritabanında; yüklenen HTML/PC oyun dosyalarını Supabase Storage içinde saklamak üzere hazırlanmıştır.
 
-## Özellikler
-- Hazır örnek oyunlar kaldırılmıştır.
-- Oyun listesi ve yüklenen dosyalar sunucuda tutulur; ziyaretçiler aynı kataloğu görür.
-- Yönetim paneli sunucu tarafında doğrulanan yönetici hesabıyla korunur.
-- Yönetici oturumu 12 saat sonra sona erer; oturum çerezi HttpOnly ve SameSite=Strict'tir.
-- Başarısız giriş denemeleri IP başına 15 dakikalık pencerede 8 denemeyle sınırlandırılır.
-- Yüklenen tek HTML oyunları açılabilir; PC dosyaları indirilebilir.
+## 1. Supabase SQL kurulumu
+1. Supabase projenizde **SQL Editor** bölümünü açın.
+2. **New query** seçin.
+3. `SUPABASE_KURULUM.sql` dosyasının içeriğini yapıştırın.
+4. **Run** düğmesine basın.
 
-## İnternette yayınlama
-Bu klasörün tamamını Node.js destekleyen, kalıcı disk sunan bir hosting'e yükle. `ADMIN_USERNAME` ve `ADMIN_PASSWORD` değerlerini hosting sağlayıcısının gizli ortam değişkenleri ayarından tanımla; parolayı koda veya herkese açık dosyaya yazma. `NODE_ENV=production` ayarla ve HTTPS kullan. Uygulamayı internete açmadan önce güvenilir hosting, yedekleme ve dosya boyutu/depolama limitlerini kontrol et.
+Bu işlem `delta_games` tablosunu ve `delta-game-files` adlı herkese açık oyun dosyası bucket'ını oluşturur. Oyun dosyaları ziyaretçiler tarafından görüntülenip indirilebilir; yazma/silme işlemleri sunucu anahtarıyla yapılır.
 
-Yalnızca dağıtım hakkına sahip olduğun dosyaları yükle. Dosya başına yükleme sınırı 300 MB'dır.
+## 2. Render Environment Variables
+Aşağıdaki değişkenleri Render > Environment bölümüne ekleyin:
 
-## Bu ZIP sürümündeki düzeltme
-- Yönetim sayfası açıldığında yönetici oturumu `/api/admin/session` üzerinden kontrol edilir.
-- Oturum yoksa yönetici giriş formu görünür; oturum doğrulanırsa oyun ekleme/silme paneli görünür.
-- Yönetici oturum durumu tarayıcıda varsayılmak yerine sunucudan alınır.
-- Yönetim formundaki hatalı başlık kapanışı düzeltildi.
+- `ADMIN_USERNAME` = yönetici kullanıcı adınız
+- `ADMIN_PASSWORD` = güçlü ve benzersiz yönetici şifreniz
+- `SUPABASE_URL` = `https://PROJE_KIMLIGINIZ.supabase.co` biçimindeki Project URL
+- `SUPABASE_SERVICE_ROLE_KEY` = Supabase Settings > API Keys içindeki **Secret / service_role** sunucu anahtarı
+
+ÖNEMLİ: `SUPABASE_SERVICE_ROLE_KEY` gizli anahtardır. Asla GitHub'a, HTML dosyasına veya sohbete koymayın. Yalnızca Render'ın Environment alanına ekleyin. Publishable key bu sunucu uygulaması için kullanılmaz.
+
+Ayrıca:
+- `NODE_ENV` = `production`
+- `SUPABASE_BUCKET` = `delta-game-files` (isteğe bağlı; varsayılan budur)
+
+## 3. Render ayarları
+- Language: Node
+- Branch: main
+- Root Directory: `delta_oyun_sunuculu`
+- Build Command: `npm install`
+- Start Command: `npm start`
+
+## Dosya sınırı
+Bu kurulumda uygulama yükleme sınırı 50 MB'dır. Supabase Free Storage'ın standart yükleme sınırına uygun tutulmuştur. 50 MB üzerindeki dosyalar kabul edilmez. Ücretsiz planın depolama/aktarim kotaları da geçerlidir.
+
+## Güvenlik ve test
+SQL'i çalıştırmadan ve Render'da gizli değişkenleri eklemeden Deploy etmeyin. Deploy sonrası yönetici girişi, oyun ekleme, tarayıcı oyunu açma, PC dosyası indirme ve oyun silme işlemlerini test edin. Yükleme ve indirme uçları bu sürümde sunucu üzerinden çalışır.
