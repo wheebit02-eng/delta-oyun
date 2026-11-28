@@ -16,7 +16,7 @@
 .hero{padding:62px max(6vw,25px);background:radial-gradient(ellipse at 82% 30%,#29451b 0,transparent 38%),linear-gradient(110deg,#24170f,#151b13 60%,#17230f);border-bottom:1px solid #35402c}
 .hero-inner{max-width:1200px;margin:auto}.eyebrow{color:#9acb62;font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:14px 0;max-width:680px}.hero h1 span{color:#83c82a}.hero p{color:#c1cabb;max-width:570px;line-height:1.7}.hero .btn{margin:12px 8px 0 0}
 main{max-width:1240px;margin:auto;padding:32px 24px 70px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 22px}.toolbar h2{margin:0;font-size:23px}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters select{background:#1a2118;border:1px solid var(--line);color:#dfe6d9;padding:10px 12px;border-radius:7px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.game{background:var(--panel);border:1px solid #2c3528;border-radius:10px;overflow:hidden;transition:.2s;min-width:0}.game:hover{transform:translateY(-4px);border-color:#597c36;box-shadow:0 12px 28px #0005}.cover{height:154px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 30% 25%,#466a2d,#1a2615 65%,#11170f);position:relative}.cover small{position:absolute;bottom:10px;left:12px;font-size:10px;letter-spacing:1.5px;color:#d5e6c8;font-weight:800}.game-body{padding:15px}.game-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.game h3{font-size:17px;margin:0}.tag{font-size:10px;color:#a9d77b;background:#2a3c20;padding:5px 7px;border-radius:4px;white-space:nowrap}.desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:39px;margin:10px 0}.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:800}.price.free{color:#9bd55d}.game-bottom button{padding:9px 11px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.game{background:var(--panel);border:1px solid #2c3528;border-radius:10px;overflow:hidden;transition:.2s;min-width:0}.game:hover{transform:translateY(-4px);border-color:#597c36;box-shadow:0 12px 28px #0005}.cover{height:154px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 30% 25%,#466a2d,#1a2615 65%,#11170f);position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover small{position:absolute;bottom:10px;left:12px;font-size:10px;letter-spacing:1.5px;color:#d5e6c8;font-weight:800}.game-body{padding:15px}.game-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.game h3{font-size:17px;margin:0}.tag{font-size:10px;color:#a9d77b;background:#2a3c20;padding:5px 7px;border-radius:4px;white-space:nowrap}.desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:39px;margin:10px 0}.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:800}.price.free{color:#9bd55d}.game-bottom button{padding:9px 11px;font-size:12px}
 .page{display:none}.page.active{display:block}.empty{padding:42px 20px;text-align:center;background:var(--panel);border:1px dashed #46513f;border-radius:10px;color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:650px}.panel h2{margin-top:0}.field{display:block;margin:13px 0;color:#cbd4c5;font-size:13px}.field input{display:block;width:100%;margin-top:7px;padding:12px;background:#0f130e;border:1px solid #3b4636;border-radius:7px;color:white}.profile-head{display:flex;align-items:center;gap:16px}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#304a20;font-size:27px}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.stat{background:#11170f;border:1px solid #303b2a;padding:15px 20px;border-radius:8px;min-width:130px}.stat b{display:block;font-size:23px;color:#a2d86a}.stat span{font-size:12px;color:var(--muted)}
@@ -70,6 +70,7 @@ main{max-width:1240px;margin:auto;padding:32px 24px 70px}.toolbar{display:flex;a
     <label class="field">Açıklama<input id="newGameDesc" maxlength="140" placeholder="Oyunun kısa açıklaması"></label>
     <label class="field">Kategori<select id="newGameCategory"><option>Aksiyon</option><option>Macera</option><option>Yarış</option><option>Spor</option><option>Strateji</option></select></label>
     <label class="field">Kapak simgesi<input id="newGameIcon" maxlength="4" placeholder="🎮"></label>
+    <label class="field">Oyun kapak görseli (PNG, JPG, WEBP)<input id="newGameThumbnail" type="file" accept="image/png,image/jpeg,image/webp"></label>
     <label class="field">Tarayıcı oyunu (.html dosyası, tek dosyalı)<input id="newGameBrowserFile" type="file" accept=".html,.htm,text/html"></label>
     <label class="field">Tarayıcıda oynama bağlantısı (isteğe bağlı)<input id="newGameBrowserUrl" type="url" placeholder="https://..."></label>
     <label class="field">PC oyun dosyası (.zip, .exe, .msi, .7z)<input id="newGamePcFile" type="file" accept=".zip,.exe,.msi,.7z,application/zip,application/x-msdownload"></label>
@@ -108,7 +109,7 @@ let adminAuthenticated=false;
 function allGames(){return games.concat(customGames);}
 function persist(){localStorage.setItem("deltaLibrary",JSON.stringify(library));}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="library")renderLibrary();if(id==="profile")renderProfile();if(id==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});}
-function card(g,owned=false){return `<article class="game"><div class="cover">${g.icon}<small>DELTA OYUN</small></div><div class="game-body"><div class="game-top"><h3>${g.name}</h3><span class="tag">${g.badge}</span></div><p class="desc">${g.desc}</p><div class="game-bottom"><span class="price free">${g.price}</span><button class="btn ${owned?"subtle":"primary"}" onclick="${owned?`showDetails(${g.id})`:`addGame(${g.id})`}">${owned?"Detaylar":"Kütüphaneye ekle"}</button></div></div></article>`;}
+function card(g,owned=false){return `<article class="game"><div class="cover">${g.thumbnailUrl?`<img src="${g.thumbnailUrl}" alt="${g.name} kapak görseli">`:g.icon}<small>DELTA OYUN</small></div><div class="game-body"><div class="game-top"><h3>${g.name}</h3><span class="tag">${g.badge}</span></div><p class="desc">${g.desc}</p><div class="game-bottom"><span class="price free">${g.price}</span><button class="btn ${owned?"subtle":"primary"}" onclick="${owned?`showDetails(${g.id})`:`addGame(${g.id})`}">${owned?"Detaylar":"Kütüphaneye ekle"}</button></div></div></article>`;}
 function renderStore(){let q=(document.getElementById("search").value||"").toLocaleLowerCase("tr");let cat=document.getElementById("category").value;let list=allGames().filter(g=>(g.name+" "+g.desc+" "+g.category).toLocaleLowerCase("tr").includes(q)&&(cat==="all"||g.category===cat));if(document.getElementById("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));document.getElementById("games").innerHTML=list.length?list.map(g=>card(g)).join(""):'<div class="empty" style="grid-column:1/-1">Aramana uygun oyun bulunamadı.</div>';}
 function addGame(id){if(!currentUser){alert("Önce giriş yapmalısın!");showPage("login");return;}if(library.includes(id)){alert("Bu oyun zaten kütüphanende.");return;}library.push(id);persist();renderStore();alert("Oyun kütüphanene eklendi!");}
 function renderLibrary(){let list=allGames().filter(g=>library.includes(g.id));document.getElementById("libraryCount").textContent=list.length+" oyun";document.getElementById("libraryGames").innerHTML=list.length?list.map(g=>card(g,true)).join(""):'<div class="empty" style="grid-column:1/-1">Kütüphanen henüz boş.<br><br><button class="btn primary" onclick="showPage(\'store\')">Mağazaya git</button></div>';document.getElementById("gameCount").textContent=list.length;}
@@ -124,6 +125,7 @@ async function adminAddGame(){
  const browserUrl=document.getElementById("newGameBrowserUrl").value.trim();
  const browserFile=document.getElementById("newGameBrowserFile").files[0]||null;
  const pcFile=document.getElementById("newGamePcFile").files[0]||null;
+ const thumbnailFile=document.getElementById("newGameThumbnail").files[0]||null;
  const msg=document.getElementById("adminMessage");
  if(name.length<2||desc.length<5){msg.textContent="Oyun adı ve açıklaması gerekli.";return;}
  if(pcUrl&&!/^https:\/\//i.test(pcUrl)){msg.textContent="PC bağlantısı https:// ile başlamalı.";return;}
@@ -131,16 +133,18 @@ async function adminAddGame(){
  if(!browserFile&&!pcFile&&!browserUrl&&!pcUrl){msg.textContent="En az bir oyun dosyası veya bağlantısı eklemelisin.";return;}
  if(browserFile&&!/\.(html?|HTML?)$/.test(browserFile.name)){msg.textContent="Tarayıcı oyunu için .html veya .htm dosyası seç.";return;}
  if(pcFile&&!/\.(zip|exe|msi|7z)$/i.test(pcFile.name)){msg.textContent="PC dosyası .zip, .exe, .msi veya .7z olmalı.";return;}
+ if(thumbnailFile&&!/\.(png|jpe?g|webp)$/i.test(thumbnailFile.name)){msg.textContent="Kapak görseli PNG, JPG veya WEBP olmalı.";return;}
  if(customGames.some(g=>g.name.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr"))){msg.textContent="Bu isimde bir oyun zaten var.";return;}
  const form=new FormData();
  form.append("name",name);form.append("desc",desc);form.append("category",category);form.append("icon",icon);
  form.append("downloadUrl",pcUrl);form.append("browserUrl",browserUrl);
  if(browserFile)form.append("browserFile",browserFile);
  if(pcFile)form.append("pcFile",pcFile);
+ if(thumbnailFile)form.append("thumbnail",thumbnailFile);
  msg.textContent="Oyun sunucuya yükleniyor…";
  try{
   await apiRequest("/api/games",{method:"POST",body:form});
-  ["newGameName","newGameDesc","newGameIcon","newGameUrl","newGameBrowserUrl","newGameBrowserFile","newGamePcFile"].forEach(x=>document.getElementById(x).value="");
+  ["newGameName","newGameDesc","newGameIcon","newGameUrl","newGameBrowserUrl","newGameBrowserFile","newGamePcFile","newGameThumbnail"].forEach(x=>document.getElementById(x).value="");
   msg.textContent="Oyun ve dosyaları sunucuya yüklendi; diğer ziyaretçiler de erişebilir.";
   await refreshGames();
  }catch(err){msg.textContent="Yükleme başarısız: "+(err.message||"Sunucu hatası");}
