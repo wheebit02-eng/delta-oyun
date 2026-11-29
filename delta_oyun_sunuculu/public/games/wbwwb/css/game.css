@@ -168,3 +168,15 @@ body {
         padding: 14px 18px;
     }
 }
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+}
+
+.site-logo img {
+    width: 174px;
+    height: auto;
+    display: block;
+}
